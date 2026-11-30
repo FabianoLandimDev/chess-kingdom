@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131a">
+  <title>Chess Kingdom — Animated Edition 0.8.4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app v07">
+    <header class="hero-header">
+      <div class="hero-title">
+        <p class="eyebrow">REINOS EM CONFLITO</p>
+        <h1>CHESS <span>KINGDOM</span></h1>
+        <p class="subtitle">ANIMATED EDITION · CINEMATIC WARFARE</p>
+      </div>
+      <div class="version"><span class="pulse"></span> VERSÃO 0.8.4</div>
+    </header>
+
+    <section class="kingdom-layout">
+      <nav class="left-rail" aria-label="Menu principal">
+        <button class="rail-button active" id="restart" title="Iniciar nova partida"><span>⚔</span><small>Nova partida</small></button>
+        <button class="rail-button" id="save-game" title="Salvar partida"><span>▣</span><small>Salvar</small></button>
+        <button class="rail-button" id="load-game" title="Carregar partida salva"><span>▤</span><small>Carregar</small></button>
+        <div class="rail-divider"></div>
+        <button class="rail-button" id="mode-button" title="Escolher modalidade"><span>♟</span><small>Modo de jogo</small></button>
+        <button class="rail-button" id="settings-button" title="Configurações"><span>⚙</span><small>Configurações</small></button>
+        <button class="rail-button" id="music-toggle" aria-pressed="false" title="Alternar música"><span>♫</span><small>Áudio</small></button>
+        <button class="rail-button" id="cinematics-button" title="Galeria cinematográfica"><span>▣</span><small>Cinemáticas</small></button>
+        <button class="rail-button" id="gallery-button" title="Galeria de personagens"><span>▧</span><small>Galeria</small></button>
+        <button class="rail-button" id="credits-button" title="Créditos"><span>ⓘ</span><small>Créditos</small></button>
+        <div class="rail-version">v0.8<br>Kingdom AI<br>Kingdom</div>
+      </nav>
+
+      <section class="board-panel">
+        <div class="player-label"><span class="crown dark-crown">♚</span><span>REINO SOMBRIO</span><b id="black-captured"></b></div>
+        <div class="board-frame"><div id="board" class="board" aria-label="Tabuleiro de xadrez"></div></div>
+        <div class="player-label bottom"><span class="crown light-crown">♔</span><span>REINO DA LUZ</span><b id="white-captured"></b></div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="status-card">
+          <p class="eyebrow">ESTADO DA PARTIDA</p>
+          <h2 id="status">Brancas começam</h2>
+          <p id="hint">Selecione um personagem e depois uma casa destacada.</p>
+        </div>
+        <div class="right-actions">
+          <button id="undo" class="button secondary">↶ Desfazer jogada</button>
+          <button id="sound-toggle" class="button secondary" aria-pressed="true">⚔ Efeitos: ligados</button>
+        </div>
+        <div class="ai-status-card" id="ai-status-card">
+          <span class="ai-orb">✦</span>
+          <div><strong id="mode-label">Modo: Dois jogadores</strong><small id="ai-status">Partida local · Brancas contra Pretas</small></div>
+          <span class="engine-badge" id="engine-badge">PVP</span>
+        </div>
+        <div class="music-card">
+          <span class="music-icon">♫</span>
+          <div><strong>Trilha: Batalha Épica</strong><small>Composição dinâmica</small></div>
+          <span class="music-bars">▂▅▃▇▅▂▆</span>
+        </div>
+        <div class="moves-card">
+          <div class="moves-heading"><h3>Crônica da batalha</h3><span id="move-count">0 lances</span></div>
+          <ol id="moves" class="moves-list"><li class="empty">A batalha ainda não começou.</li></ol>
+        </div>
+        <div class="cinematic-promo">
+          <div class="film-reel">◉</div>
+          <div><strong>CINEMÁTICAS DE CAPTURA</strong><p>Cenas exclusivas para Rainha, Torre, Bispo, Cavaleiro e Rei.</p></div>
+          <button id="cinematics-play" title="Abrir galeria cinematográfica">▶</button>
+        </div>
+        <div class="legend"><span><i class="dot legal"></i> Movimento válido</span><span><i class="dot selected"></i> Peça selecionada</span><span><i class="dot cinematic-dot"></i> Captura cinematográfica</span></div>
+      </aside>
+    </section>
+    <footer>CHESS KINGDOM <span>•</span> REGRAS OFICIAIS DE XADREZ <span>•</span> HTML · CSS · JAVASCRIPT</footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="cinematic" class="cinematic" hidden aria-live="assertive">
+    <div class="cinematic-vignette"></div>
+    <div class="cinematic-content">
+      <p id="cinematic-kicker" class="cinematic-kicker">CRÔNICA DOS REINOS</p>
+      <div id="cinematic-emblem" class="cinematic-emblem">✦</div>
+      <img id="cinematic-character" class="cinematic-character" alt="Personagem derrotado">
+      <h2 id="cinematic-title">UM HERÓI CAIU</h2>
+      <p id="cinematic-line">Sua história será lembrada.</p>
+      <div class="cinematic-progress" aria-hidden="true"></div>
+      <button id="cinematic-skip" class="button secondary">Continuar batalha</button>
+    </div>
+  </div>
+  <div id="kingdom-modal" class="kingdom-modal" hidden>
+    <div class="kingdom-modal-card">
+      <button id="modal-close" class="modal-close" aria-label="Fechar">×</button>
+      <p class="eyebrow" id="modal-kicker">CHESS KINGDOM</p>
+      <h2 id="modal-title">Galeria dos Reinos</h2>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+  <div id="promotion" class="promotion-backdrop" hidden>
+    <div class="promotion-dialog" role="dialog" aria-modal="true" aria-labelledby="promotion-title">
+      <p class="eyebrow">ASCENSÃO DO GUERREIRO</p>
+      <h2 id="promotion-title">Escolha sua promoção</h2>
+      <p>Seu peão alcançou o outro lado do reino.</p>
+      <div id="promotion-choices" class="promotion-choices"></div>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
